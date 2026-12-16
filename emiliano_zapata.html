@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Identificación - Emiliano Zapata</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #e6d5b8;
+      background-image: radial-gradient(#d4be98 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #2c1e12;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px;
+      min-height: 100vh;
+    }
+    .ficha {
+      background: #f5ebd6;
+      border: 2px solid #8c5828;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(44, 30, 18, 0.18);
+    }
+
+    /* ENCABEZADO CENTRADO */
+    .encabezado-central {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .etiqueta-rol {
+      display: inline-block;
+      background: #7a2e1d;
+      color: #fdf6e7;
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 28px;
+      color: #3b1c0a;
+      line-height: 1.15;
+    }
+    .periodo {
+      font-size: 15.5px;
+      color: #6e4726;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    /* CABECERA VISUAL Y ZOOM */
+    .cabecera-visual {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #ead9ba;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #c9ad82;
+      margin-bottom: 18px;
+    }
+    .bloque-imagen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .bloque-imagen img {
+      width: 130px;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #8c5828;
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .aviso-zoom {
+      font-family: sans-serif;
+      font-size: 11px;
+      line-height: 1.25;
+      text-align: center;
+      color: #5c3a1e;
+      font-weight: bold;
+      max-width: 110px;
+      cursor: pointer;
+    }
+    .resumen-rapido {
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    /* ACORDEÓN */
+    .acordeon-item {
+      background: #fbf4e4;
+      border: 1px solid #c9ad82;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .acordeon-btn {
+      width: 100%;
+      background: #ead9ba;
+      border: none;
+      padding: 13px 14px;
+      text-align: left;
+      font-family: sans-serif;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #3b1c0a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .acordeon-btn:hover {
+      background: #e1ccb0;
+    }
+    .flecha {
+      font-size: 13px;
+      transition: transform 0.25s ease;
+      color: #7a2e1d;
+    }
+    .acordeon-item.abierto .flecha {
+      transform: rotate(90deg);
+    }
+    .acordeon-panel {
+      display: none;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .acordeon-item.abierto .acordeon-panel {
+      display: block;
+      animation: deslizar 0.22s ease;
+    }
+    @keyframes deslizar {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 8px; }
+    .cita {
+      font-style: italic;
+      border-left: 3px solid #7a2e1d;
+      padding-left: 10px;
+      margin-top: 8px;
+      color: #4a2d16;
+    }
+
+    /* APARTADO DIFERENCIADO DE TRIVIA */
+    .trivia-box {
+      margin-top: 22px;
+      background: #fff9ec;
+      border: 2px solid #8c5828;
+      border-left: 6px solid #7a2e1d;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 12px rgba(44, 30, 18, 0.08);
+    }
+    .trivia-etiqueta {
+      display: inline-block;
+      background: #3b1c0a;
+      color: #f5ebd6;
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .trivia-titulo {
+      font-family: sans-serif;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #7a2e1d;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .opcion-quiz {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f5ebd6;
+      border: 1.5px solid #9c6b3b;
+      color: #2c1e12;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      font-family: sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .opcion-quiz:hover:not(:disabled) {
+      background: #ead9ba;
+      transform: translateX(2px);
+    }
+    .opcion-quiz.correcta { background: #cde5c8; border-color: #3d7a33; font-weight: bold; }
+    .opcion-quiz.incorrecta { background: #f2c6c2; border-color: #a83228; }
+    .feedback {
+      font-family: sans-serif;
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    /* VISOR DE ZOOM */
+    .visor-zoom {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 6, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .visor-zoom.activo {
+      display: flex;
+      animation: aparecerZoom 0.2s ease;
+    }
+    .visor-zoom img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 10px;
+      border: 3px solid #f5ebd6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+    .visor-ayuda {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(245, 235, 214, 0.92);
+      color: #2c1e12;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    @keyframes aparecerZoom {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ficha">
+    <!-- ENCABEZADO CENTRADO -->
+    <div class="encabezado-central">
+      <span class="etiqueta-rol">El Caudillo del Sur · Héroe de la Revolución Mexicana</span>
+      <h1>EMILIANO ZAPATA</h1>
+      <div class="periodo">Fallecimiento: 10 de abril de 1919</div>
+    </div>
+
+    <!-- IMAGEN Y RASGO VISIBLE DE ENTRADA -->
+    <div class="cabecera-visual">
+      <div class="bloque-imagen">
+        <img id="fotoFicha" src="emiliano_zapata.png" alt="Emiliano Zapata" onclick="abrirZoom(this.src, this.alt)">
+        <span class="aviso-zoom" onclick="abrirZoom(document.getElementById('fotoFicha').src, document.getElementById('fotoFicha').alt)">🔍 Toca la imagen para ampliarla</span>
+      </div>
+      <div class="resumen-rapido">
+        <strong>Conocido como:</strong> El Caudillo del Sur.<br><br><strong>Lemas:</strong> <br>"Tierra y libertad"<br>"La tierra para quien la trabaja".<br>"Es mejor morir de pie que vivir toda la vida arrodillado"
+      </div>
+    </div>
+
+    <!-- TARJETAS DESPLEGABLES (ACORDEÓN) -->
+    <div class="acordeon-item abierto">
+      <button class="acordeon-btn" onclick="alternarAcordeon(this)">
+        <span>¿Quién fue y cuál es su rasgo?</span>
+        <span class="flecha">▶</span>
+      </button>
+      <div class="acordeon-panel">
+        <ul>
+                  <div class="cita">
+          Uno de los héroes de la revolución mexicana. <br>Sigue siendo, incluso a día de hoy, un símbolo para todos los campesinos de América Latina en su lucha contra las desigualdades sociales. 
+        </div><br>
+          <li><strong>Inicios en Morelos:</strong> Con tan solo 23 años Emiliano Zapata ya tenía cierta experiencia en revoluciones: había liderado un levantamiento en la ciudad de Yautepec para poner coto a los desmanes que allí estaba cometiendo el <em>cacique Pablo Escandón</em>, y en 1906 defendió las tierras de unos campesinos frente al acoso de grandes propietarios de terrenos.<br><br> Fue entonces cuando Zapata acuñó la celebre frase: "Es mejor morir de pie que vivir toda la vida arrodillado".<br><br> Para añadir más leña al fuego, en 1909, una ley promulgada por el entonces presidente de México, <em>Porfirio Díaz</em>, amenazaba con empeorar aún más la miserable situación de campesinos e indígenas en un país donde los terratenientes y las grandes compañías eran amos y señores .
+</li><br>
+<li><strong>"Tierra y libertad":</strong> Con este lema, Emiliano Zapata se unió al movimiento revolucionario de <em>Francisco Ignacio Madero</em>, con la clara intención de derrocar al régimen de <em>Díaz</em>.
+</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acordeon-item">
+      <button class="acordeon-btn" onclick="alternarAcordeon(this)">
+        <span>Principales hechos y aportes</span>
+        <span class="flecha">▶</span>
+      </button>
+      <div class="acordeon-panel">
+        <ul>
+          <li><strong>Plan de Ayala (noviembre de 1911):</strong>Emiliano Zapata presentó su propia <em>Reforma Agraria</em>, conocida como el <em>Plan Ayala</em> por haberse promulgado en la población de Ayala, en el estado de <em>Morelos</em>. <br><br>La reforma buscaba colectivizar las grandes tierras y liberar así a miles de campesinos e indígenas de la opresión latifundista a la que estaban sometidos. 
+          <br>
+             Con ello, <em>Zapata</em> pretendía ser consecuente con otro de sus célebres y reivindicativos lemas: "La tierra para quien la trabaja". 
+<br><br>
+                     <div class="cita">
+          Hombre de profundas convicciones, <em>Zapata</em> abogó asimismo por el derecho a la huelga y también por la emancipación de la mujer. <br>Sus ideales en ningún momento se vieron alterados por los diferentes cambios de gobierno.
+        </div>
+
+</li><br>
+          <li><strong>Luchó denodadamente por los derechos de los pobres :</strong> En los estados del sur de México, desde 1911 hasta 1919 y fue entonces cuando se alió con <em>Pancho Villa</em>, otro de los líderes de la Revolución mexicana.   </li>
+<br>
+                               <div class="cita">
+          Posteriormente, el 9 de abril de 1919, <em>Guajardo</em> visitó a Emiliano Zapata con la excusa de unirse a su causa, y para ganarse su confianza le obsequió con un hermoso caballo alazán llamado <em>As de Oros</em> y una espléndida silla de montar. Además, para demostrarle su lealtad, <em>Guajardo</em> le prometió fusilar a 57 de sus propios hombres, unos hombres a los que hasta hacía poco había comandado.
+
+        </div>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="acordeon-item">
+      <button class="acordeon-btn" onclick="alternarAcordeon(this)">
+        <span>Una invitación muy cara</span>
+        <span class="flecha">▶</span>
+      </button>
+      <div class="acordeon-panel">
+        <strong>El día 10 de abril de 1919 :</strong><br> <p><em>Guajardo</em> invitó a comer a Emiliano Zapata en la <em>hacienda Chinameca</em>. Ese día, Zapata dejó a un lado su carácter desconfiado y cauteloso, que tantas veces le había salvado de caer en emboscadas mortales. Así, junto a diez de sus hombres el líder revolucionario cruzó el dintel de la puerta de la hacienda y entonces sonó una trompeta llamando a honores.<br><br> Sin que él lo supiera, aquella era la señal para que los tiradores que Guajardo tenía apostados abrieran fuego. <br><br>Zapata y sus diez acompañantes quedaron atrapados en medio del fuego cruzado, y a pesar de que el revolucionario alcanzó a sacar su pistola, todo fue inútil: un balazo se la arrancó de la mano y él y sus hombres cayeron abatidos bajo una lluvia de proyectiles.
+.
+</p>
+<br>
+        <div class="cita">
+     
+
+        </div>
+
+        <p>El cuerpo de Emiliano Zapata fue llevado en mula hasta Cuautla, donde fue expuesto en la estación de policía para que sirviera de escarmiento a los rebeldes que aún lo apoyaban. <em>Con su muerte, Zapata se convirtió en un mito</em>.
+</p>
+        <div class="cita">
+         Algunos años después, en 1932, los restos de Zapata fueron trasladados a la plaza Revolución del Sur, en Morelos, donde también se erigió una estatua en su honor. <br><br>En la tumba del líder de la revolución mexicana una inscripción reza así: "Al hombre representativo de la revolución popular".
+
+        </div>
+      </div>
+    </div>
+
+    <!-- APARTADO DE MINI-TRIVIA -->
+    <div class="trivia-box">
+      <span class="trivia-etiqueta">Reto rápido · Trivia</span>
+      <div class="trivia-titulo">🧠 ¿Cómo se llamó la Reforma Agraria promulgada por Emiliano Zapata en noviembre de 1911?</div>
+      <button class="opcion-quiz" onclick="responder(this, false)">División del Norte</button>
+      <button class="opcion-quiz" onclick="responder(this, true)">Plan de Ayala</button>
+      <button class="opcion-quiz" onclick="responder(this, false)">Hacienda de Canutillo</button>
+      <div id="resultado-quiz" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- VISOR DE ZOOM -->
+  <div id="visorZoom" class="visor-zoom" onclick="cerrarZoom()">
+    <img id="imagenZoom" src="" alt="Vista ampliada">
+    <div class="visor-ayuda">Toca en cualquier lugar para cerrar</div>
+  </div>
+
+  <script>
+    function alternarAcordeon(boton) {
+      const item = boton.parentElement;
+      item.classList.toggle('abierto');
+    }
+
+    function responder(boton, esCorrecta) {
+      const botones = document.querySelectorAll('.opcion-quiz');
+      botones.forEach(b => b.disabled = true);
+      const feedback = document.getElementById('resultado-quiz');
+      if (esCorrecta) {
+        boton.classList.add('correcta');
+        feedback.style.color = '#2b5e23';
+        feedback.textContent = '¡Correcto! Fue el Plan de Ayala, promulgado en Morelos en noviembre de 1911.';
+      } else {
+        boton.classList.add('incorrecta');
+        feedback.style.color = '#9e261c';
+        feedback.textContent = 'Casi: su Reforma Agraria es conocida como el Plan de Ayala.';
+      }
+    }
+
+    function abrirZoom(src, alt) {
+      const visor = document.getElementById('visorZoom');
+      const imgGrande = document.getElementById('imagenZoom');
+      imgGrande.src = src;
+      imgGrande.alt = alt;
+      visor.classList.add('activo');
+    }
+
+    function cerrarZoom() {
+      document.getElementById('visorZoom').classList.remove('activo');
+    }
+  </script>
+
+</body>
+</html>
+ 
